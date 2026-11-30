@@ -8,6 +8,9 @@
 {% endblock %}
 
 {% block extrahead %}
+  {%- if page and page.file and page.file.src_uri in ['privacy.md', 'license.md'] %}
+  <meta name="robots" content="noindex, follow">{#- legal boilerplate, identical in every course: kept for readers, not for search -#}
+  {%- endif %}
   {{ super() }}
   {%- set mp_title %}{% include "mp_title.html" %}{% endset -%}
   {%- set mp_title = mp_title | trim -%}
